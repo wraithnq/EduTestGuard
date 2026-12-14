@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      padding: 14px;
+      width: 250px;
+      background: #141619;
+      color: #f1f5f9;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      user-select: none;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #262a30;
+    }
+    .title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .status {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 99px;
+      font-weight: 600;
+    }
+    .status.on {
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+    }
+    .status.off {
+      background: rgba(239, 68, 68, 0.16);
+      color: #f87171;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+    }
+    .label-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-right: 10px;
+    }
+    .label-main {
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .label-sub {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 42px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #2e333b;
+      transition: 0.2s;
+      border-radius: 24px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #fff;
+      transition: 0.2s;
+      border-radius: 50%;
+    }
+    input:checked + .slider {
+      background-color: #22c55e;
+    }
+    input:checked + .slider:before {
+      transform: translateX(18px);
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="title">EduTest Guard</span>
+    <span id="statusBadge" class="status on">АКТИВНО</span>
+  </div>
+
+  <div class="row">
+    <div class="label-group">
+      <span class="label-main">Защита фокуса</span>
+      <span class="label-sub">Блокировать выход и вкладки</span>
+    </div>
+    <label class="switch">
+      <input type="checkbox" id="toggleEnabled" checked>
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="row">
+    <div class="label-group">
+      <span class="label-main">Галочка сверху</span>
+      <span class="label-sub">Показывать при срабатывании</span>
+    </div>
+    <label class="switch">
+      <input type="checkbox" id="toggleBadge" checked>
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

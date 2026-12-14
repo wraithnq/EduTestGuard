@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "EduTest Guard Mobile",
+  "version": "2.0",
+  "permissions": ["storage"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "EduTest Guard"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.vseosvita.ua/*",
+        "*://*.naurok.com.ua/*",
+        "*://*.naurok.ua/*"
+      ],
+      "js": ["bridge.js"],
+      "run_at": "document_start",
+      "world": "ISOLATED",
+      "all_frames": true,
+      "match_about_blank": true
+    },
+    {
+      "matches": [
+        "*://*.vseosvita.ua/*",
+        "*://*.naurok.com.ua/*",
+        "*://*.naurok.ua/*"
+      ],
+      "js": ["spoof.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ]
+}
